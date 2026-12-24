@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huina (Naomi) Cao | Business Analytics</title>
+<meta name="description" content="Huina (Naomi) Cao, business analyst. Lalamove and Chewy: business monitoring, supply-demand and pricing analysis, KPI systems and predictive modeling.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1eb;
+  --bg2: #ede9e0;
+  --surface: #faf8f4;
+  --surface2: #f0ece3;
+  --border: rgba(40,35,20,0.09);
+  --border2: rgba(40,35,20,0.16);
+  --text: #1a1814;
+  --text2: #38342c;
+  --muted: #78736a;
+  --subtle: #b0a898;
+  --accent: #7c5c30;
+  --accent-light: #a07848;
+  --accent-bg: rgba(124,92,48,0.07);
+  --teal: #2a6e5f;
+  --teal-bg: rgba(42,110,95,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(244,241,235,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border2);padding:0 3rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:15px;color:var(--text);letter-spacing:0.01em;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{display:block;padding:0 1rem;height:50px;line-height:50px;font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s,background 0.2s;}
+.nav-links a:hover{color:var(--text);background:var(--bg2);}
+
+/* LAYOUT */
+main{max-width:860px;margin:0 auto;padding:0 3rem;}
+section{padding:2.75rem 0;border-bottom:1px solid var(--border);}
+section:last-child{border-bottom:none;}
+
+.eyebrow{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';display:block;width:18px;height:1px;background:var(--accent);opacity:0.5;}
+
+/* HERO */
+#hero{padding-top:6.5rem;padding-bottom:3rem;}
+.hero-role{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:0.75rem;}
+.hero-name{font-family:'Instrument Serif',serif;font-size:clamp(38px,5.5vw,60px);font-weight:400;line-height:1.05;letter-spacing:-0.02em;color:var(--text);margin-bottom:0.9rem;}
+.hero-name em{font-style:italic;color:var(--accent);}
+.hero-bio{font-size:14px;color:var(--text2);max-width:620px;line-height:1.85;margin-bottom:0.6rem;}
+.hero-bio strong{color:var(--text);font-weight:500;}
+.hero-belief{font-size:13.5px;color:var(--muted);max-width:580px;line-height:1.8;margin-bottom:1.35rem;font-style:italic;border-left:2px solid var(--accent);padding-left:1rem;opacity:0.85;}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--text);color:var(--bg);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:background 0.2s,transform 0.15s;}
+.btn-primary:hover{background:var(--accent);transform:translateY(-1px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:transparent;color:var(--muted);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border2);transition:color 0.2s,border-color 0.2s;}
+.btn-ghost:hover{color:var(--text);border-color:var(--text2);}
+
+/* CAPABILITIES */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);}
+.cap-card{background:var(--surface);padding:1.1rem 1.2rem;position:relative;overflow:hidden;transition:background 0.2s;}
+.cap-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.cap-card:hover{background:var(--surface2);}
+.cap-card:hover::after{transform:scaleX(1);}
+.cap-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--subtle);letter-spacing:0.1em;margin-bottom:0.4rem;}
+.cap-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:0.3rem;line-height:1.3;}
+.cap-desc{font-size:11.5px;color:var(--muted);line-height:1.6;}
+
+/* PROJECTS */
+.proj-list{border:1px solid var(--border2);}
+.proj-item{background:var(--surface);border-bottom:1px solid var(--border);padding:1.35rem 1.75rem;display:grid;grid-template-columns:1fr 95px;gap:1.25rem;align-items:start;cursor:pointer;transition:background 0.2s;position:relative;}
+.proj-item:last-child{border-bottom:none;}
+.proj-item:hover{background:var(--surface2);}
+.proj-arrow{position:absolute;right:1.75rem;bottom:1.35rem;font-size:12px;color:var(--subtle);transition:color 0.2s,transform 0.2s;}
+.proj-item:hover .proj-arrow{color:var(--accent);transform:translateX(3px);}
+.proj-tag{display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:0.45rem;}
+.proj-tag::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--teal);}
+.proj-title{font-family:'Instrument Serif',serif;font-size:17px;font-weight:400;color:var(--text);margin-bottom:0.35rem;line-height:1.25;}
+.proj-desc{font-size:12.5px;color:var(--muted);line-height:1.65;max-width:500px;}
+.proj-impact{text-align:right;padding-top:2px;}
+.impact-num{font-family:'Instrument Serif',serif;font-size:24px;color:var(--accent);display:block;line-height:1;margin-bottom:3px;}
+.impact-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--subtle);}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,24,20,0.45);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border2);max-width:660px;width:100%;max-height:82vh;overflow-y:auto;padding:2rem 2.25rem;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1.25rem;background:none;border:none;cursor:pointer;font-size:16px;color:var(--muted);transition:color 0.2s;line-height:1;}
+.modal-close:hover{color:var(--text);}
+.modal-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:0.6rem;}
+.modal-title{font-family:'Instrument Serif',serif;font-size:22px;color:var(--text);margin-bottom:1rem;line-height:1.2;padding-right:2rem;}
+.modal-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0 1.25rem;}
+.modal-metric{background:var(--bg2);padding:10px 12px;text-align:center;}
+.modal-metric .num{font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent);display:block;line-height:1;margin-bottom:3px;}
+.modal-metric .lbl{font-family:'DM Mono',monospace;font-size:9px;color:var(--subtle);letter-spacing:0.08em;text-transform:uppercase;}
+.modal-body{font-size:13px;color:var(--text2);line-height:1.75;}
+.modal-body p{margin-bottom:0.75rem;}
+.modal-body h4{font-size:12px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent);margin:1.25rem 0 0.5rem;}
+.modal-body ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:0.75rem;}
+.modal-body ul li{padding-left:14px;position:relative;font-size:12.5px;color:var(--text2);line-height:1.6;}
+.modal-body ul li::before{content:'';position:absolute;left:0;top:0.8em;width:7px;height:1px;background:var(--subtle);}
+.modal-coming{display:flex;align-items:center;gap:10px;padding:0.85rem 1.1rem;background:var(--bg2);border-left:2px solid var(--accent);font-size:12px;color:var(--muted);}
+
+/* EXPERIENCE */
+.exp-list{border:1px solid var(--border2);}
+.exp-item{background:var(--surface);border-bottom:1px solid var(--border);padding:1.1rem 1.75rem;display:grid;grid-template-columns:105px 1fr;gap:1.5rem;align-items:start;}
+.exp-item:last-child{border-bottom:none;}
+.exp-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--subtle);letter-spacing:0.06em;padding-top:3px;line-height:1.5;}
+.exp-co{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.exp-role{font-size:11.5px;color:var(--muted);margin-bottom:0.55rem;}
+.exp-points{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.exp-points li{font-size:12px;color:var(--text2);padding-left:14px;position:relative;line-height:1.6;}
+.exp-points li::before{content:'';position:absolute;left:0;top:0.8em;width:7px;height:1px;background:var(--subtle);}
+
+/* STACK */
+.stack-block{display:flex;flex-direction:column;gap:0.65rem;}
+.stack-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--subtle);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.35rem;}
+.stack-row{margin-bottom:0.1rem;}.stack-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.stack-pill{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);padding:4px 11px;border:1px solid var(--border2);background:var(--surface);transition:color 0.2s,border-color 0.2s;}
+.stack-pill:hover{color:var(--text);border-color:var(--border2);}
+.stack-pill.core{color:var(--accent);border-color:rgba(124,92,48,0.28);background:var(--accent-bg);}
+
+/* EXPERIENCE REDESIGN */
+.exp-chewy{background:var(--surface);border:1px solid var(--border2);padding:1.5rem 1.75rem;margin-bottom:1px;}
+.exp-chewy-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.85rem;}
+.exp-chewy-co{font-size:15px;font-weight:500;color:var(--text);}
+.exp-chewy-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--subtle);letter-spacing:0.06em;}
+.exp-chewy-role{font-size:11.5px;color:var(--muted);margin-bottom:0.9rem;}
+.exp-chewy-narrative{font-size:13px;color:var(--text2);line-height:1.82;margin-bottom:1rem;}
+.exp-chewy-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.exp-highlight{background:var(--bg2);padding:10px 12px;}
+.exp-highlight-num{font-family:'Instrument Serif',serif;font-size:20px;color:var(--accent);display:block;line-height:1;margin-bottom:3px;}
+.exp-highlight-label{font-size:10px;color:var(--muted);line-height:1.4;}
+
+.exp-timeline{border:1px solid var(--border2);border-top:none;}
+.exp-timeline-item{background:var(--surface);border-bottom:1px solid var(--border);padding:0.85rem 1.75rem;display:grid;grid-template-columns:105px 1fr auto;gap:1rem;align-items:center;}
+.exp-timeline-item:last-child{border-bottom:none;}
+.exp-timeline-date{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--subtle);letter-spacing:0.06em;}
+.exp-timeline-co{font-size:13px;font-weight:500;color:var(--text);}
+.exp-timeline-role{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.exp-timeline-note{font-size:11.5px;color:var(--muted);text-align:right;font-style:italic;max-width:200px;}
+
+.edu-main{background:var(--surface);border:1px solid var(--border2);padding:1.25rem 1.5rem;}
+.edu-degree{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.45rem;}
+.edu-school{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.edu-sub{font-size:12px;color:var(--subtle);}
+
+/* CONTACT */
+.contact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);margin-bottom:0.85rem;}
+.contact-cell{background:var(--surface);padding:0.9rem 1.1rem;}
+.contact-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--subtle);margin-bottom:4px;}
+.contact-value{font-size:13px;color:var(--text);text-decoration:none;transition:color 0.2s;}
+.contact-value:hover{color:var(--accent);}
+.contact-note{font-size:12.5px;color:var(--muted);line-height:1.7;}
+
+footer{text-align:center;padding:1.25rem;border-top:1px solid var(--border);}
+footer p{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--subtle);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp 0.65s ease forwards;opacity:0;}
+.d1{animation-delay:0.05s}.d2{animation-delay:0.15s}.d3{animation-delay:0.25s}.d4{animation-delay:0.38s}
+
+@media(max-width:680px){
+  nav{padding:0 1.25rem;}
+  .nav-links{display:none;}
+  main{padding:0 1.25rem;}
+  #hero{grid-template-columns:1fr;padding-top:5rem;}
+  .hero-stats{flex-direction:row;padding-top:0;}
+  .cap-grid{grid-template-columns:1fr 1fr;}
+  .proj-item{grid-template-columns:1fr;}
+  .proj-arrow{display:none;}
+  .exp-item{grid-template-columns:1fr;gap:0.25rem;}
+  .edu-grid,.contact-row{grid-template-columns:1fr;}
+  .stack-block{grid-template-columns:1fr;gap:0.4rem;}
+  .modal-metrics{grid-template-columns:1fr 1fr;}
+}
+
+/* DESKTOP RESPONSIVE */
+@media(min-width:1024px){
+  body{font-size:15.5px;}
+  main{max-width:960px;padding:0 4rem;}
+  nav{padding:0 4rem;}
+  .hero-name{font-size:clamp(52px,6vw,72px);}
+  .hero-bio{font-size:15.5px;max-width:640px;}
+  .hero-belief{font-size:14.5px;max-width:600px;}
+  #hero{padding-top:7.5rem;padding-bottom:4rem;}
+  section{padding:3.5rem 0;}
+  .cap-card{padding:1.35rem 1.4rem;}
+  .cap-title{font-size:13.5px;}
+  .cap-desc{font-size:12.5px;}
+  .proj-title{font-size:19px;}
+  .proj-desc{font-size:13.5px;}
+  .impact-num{font-size:27px;}
+  .exp-chewy-narrative{font-size:14px;}
+  .exp-chewy-co{font-size:16px;}
+  .modal-title{font-size:24px;}
+  .modal-body{font-size:14px;}
+  .modal-body ul li{font-size:13.5px;}
+  .stack-pill{font-size:12.5px;padding:5px 13px;}
+  .contact-value{font-size:14px;}
+  .contact-note{font-size:13.5px;}
+}
+
+.lang-toggle{display:flex;align-items:center;gap:0;margin-left:1rem;border:1px solid var(--border2);overflow:hidden;}
+.lang-btn{padding:4px 10px;font-size:10px;letter-spacing:0.06em;cursor:pointer;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;transition:all 0.2s;}
+.lang-btn.active{background:var(--accent);color:#fff;}
+
+.exp-chewy + .exp-chewy{margin-top:10px;}
+.exp-current{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-bg);padding:2px 7px;margin-left:8px;vertical-align:middle;}
+.exp-timeline{margin-top:10px;border-top:1px solid var(--border2);}
+@media(max-width:680px){.exp-chewy-highlights{grid-template-columns:1fr;}.exp-timeline-item{grid-template-columns:1fr;gap:0.2rem;}.exp-timeline-note{text-align:left;max-width:none;}.cap-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Huina (Naomi) Cao</div>
+  <ul class="nav-links">
+    <li><a href="#capabilities" data-i18n="nav-cap">Capabilities</a></li>
+    <li><a href="#projects" data-i18n="nav-proj">Projects</a></li>
+    <li><a href="#experience" data-i18n="nav-exp">Experience</a></li>
+    <li><a href="#stack" data-i18n="nav-stack">Skills</a></li>
+    <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lang-btn" onclick="setLang('zh')" id="btn-zh">中文</button>
+  </div>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="hero-role fade-up d1" data-i18n="hero-role">Business Analytics · Operations Analytics · BI | Business Monitoring · Supply-Demand & Pricing · Predictive Modeling | Logistics Platforms · E-commerce · Fulfillment</div>
+    <h1 class="hero-name fade-up d2">Huina<br><em>(Naomi)</em> Cao</h1>
+    <p class="hero-bio fade-up d3" data-i18n="hero-bio">Nearly 4 years in business analytics at <strong>Lalamove</strong> and <strong>Chewy</strong>. I turn ambiguous business problems into <strong>structured, measurable answers</strong>: monitoring 15 overseas markets and tracing anomalies to their drivers, diagnosing supply-demand and pricing bottlenecks on a two-sided logistics platform, and building the KPI systems and predictive models a national fulfillment network runs on.</p>
+    <p class="hero-belief fade-up d3" data-i18n="hero-belief">Good analytics isn't about surfacing data. It's about encoding the right judgment into the system, so the organization can move faster, with less noise and more confidence.</p>
+    <div class="hero-ctas fade-up d4">
+      <a href="https://www.linkedin.com/in/huina-cao-naomi/" target="_blank" rel="noopener" class="btn-primary" data-i18n="btn-resume">View LinkedIn ↗</a>
+      <a href="#contact" class="btn-ghost" data-i18n="btn-contact">Get in Touch</a>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="eyebrow" data-i18n="ey-cap">Core capabilities</div>
+    <div class="cap-grid">
+      <div class="cap-card"><div class="cap-num">01</div><div class="cap-title" data-i18n="cap1-t">Business Monitoring & Anomaly Analysis</div><div class="cap-desc" data-i18n="cap1-d">Daily monitoring of core metrics across markets, with YoY, period-over-period and multi-dimensional attribution to explain what moved and why.</div></div>
+      <div class="cap-card"><div class="cap-num">02</div><div class="cap-title" data-i18n="cap2-t">Supply-Demand & Pricing Diagnostics</div><div class="cap-desc" data-i18n="cap2-d">Funnel and order-attribute breakdowns on two-sided platforms to find whether supply, demand or price is the real bottleneck.</div></div>
+      <div class="cap-card"><div class="cap-num">03</div><div class="cap-title" data-i18n="cap3-t">Target Tracking & Business Reviews</div><div class="cap-desc" data-i18n="cap3-d">Turning business-set targets into monthly, quarterly and annual tracking logic, gap analysis and reporting for WBR/MBR.</div></div>
+      <div class="cap-card"><div class="cap-num">04</div><div class="cap-title" data-i18n="cap4-t">KPI Frameworks & Governance</div><div class="cap-desc" data-i18n="cap4-d">Defining and standardizing KPIs across a national network, from metric design to tiered dashboards for leadership and frontline teams.</div></div>
+      <div class="cap-card"><div class="cap-num">05</div><div class="cap-title" data-i18n="cap5-t">Predictive Modeling & Statistical Testing</div><div class="cap-desc" data-i18n="cap5-d">Hypothesis testing, regression and lift analysis to replace intuition-driven processes with risk-targeted, measurable ones.</div></div>
+      <div class="cap-card"><div class="cap-num">06</div><div class="cap-title" data-i18n="cap6-t">Data Engineering & AI-Assisted Analysis</div><div class="cap-desc" data-i18n="cap6-d">Building automated pipelines with SQL, dbt and Airflow, and using Claude Code and Cursor to speed up analysis end to end.</div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow" data-i18n="ey-proj">Selected projects</div>
+    <div class="proj-list">
+      <div class="proj-item" onclick="openModal('nr')">
+        <div><div class="proj-tag" data-i18n="p-nr-tag">Lalamove · Pricing Analysis · Funnel Analysis</div><div class="proj-title" data-i18n="p-nr-t">Order Non-Response Diagnosis: Multi-Stop Pricing Fix</div><div class="proj-desc" data-i18n="p-nr-d">Traced why orders across overseas markets went unanswered by drivers. Funnel and order-attribute breakdowns pointed to underpaid multi-stop surcharges and corporate booking frictions, leading Pricing to raise per-stop fees in selected markets.</div></div>
+        <div class="proj-impact"><span class="impact-num">↑</span><span class="impact-label" data-i18n="p-nr-impact">per-stop fee raised</span><div class="proj-arrow">→</div></div>
+      </div>
+      <div class="proj-item" onclick="openModal('ud')">
+        <div><div class="proj-tag" data-i18n="p-ud-tag">Lalamove · Supply-Demand · Cross-Market Benchmarking</div><div class="proj-title" data-i18n="p-ud-t">India Market Diagnosis: Supply-Demand and Configuration Audit</div><div class="proj-desc" data-i18n="p-ud-d">Diagnosed a 40%+ YoY decline in India's matched orders through cross-market supply-demand analysis, identifying low order density as the core bottleneck. Then benchmarked 8 business domains against other markets, surfacing 30+ configuration gaps that fed fixes and the Q4 improvement plan.</div></div>
+        <div class="proj-impact"><span class="impact-num">40%+</span><span class="impact-label" data-i18n="p-ud-impact">YoY decline diagnosed</span><div class="proj-arrow">→</div></div>
+      </div>
+      <div class="proj-item" onclick="openModal('qpd')">
+        <div><div class="proj-tag" data-i18n="p-qpd-tag">Chewy · Performance Governance · Target Tracking</div><div class="proj-title" data-i18n="p-qpd-t">Quality Performance Dashboard: National KPI Governance System</div><div class="proj-desc" data-i18n="p-qpd-d">Rebuilt Chewy's national quality performance infrastructure end to end: 40+ KPIs across 32 fulfillment centers, a modular dbt pipeline replacing a 5,000-line SQL script, and tiered Tableau views that support target tracking and WBR/MBR.</div></div>
+        <div class="proj-impact"><span class="impact-num">40+</span><span class="impact-label" data-i18n="p-qpd-impact">KPIs governed</span><div class="proj-arrow">→</div></div>
+      </div>
+      <div class="proj-item" onclick="openModal('pra')">
+        <div><div class="proj-tag" data-i18n="p-pra-tag">Chewy · Predictive Modeling · Resource Allocation</div><div class="proj-title" data-i18n="p-pra-t">Inventory Risk Scoring Model: From Random to Risk-Based Audits</div><div class="proj-desc" data-i18n="p-pra-d">Built a risk scoring model that shifted random cycle counts to risk-based labor allocation. Defect detection rose 18.5% within two months of launch, saving an estimated 64,000 labor hours, or over $1M in annual labor costs.</div></div>
+        <div class="proj-impact"><span class="impact-num">18.5%</span><span class="impact-label" data-i18n="p-pra-impact">detection lift</span><div class="proj-arrow">→</div></div>
+      </div>
+      <div class="proj-item" onclick="openModal('mnr')">
+        <div><div class="proj-tag" data-i18n="p-mnr-tag">Chewy · Exception Monitoring · Operational Improvement</div><div class="proj-title" data-i18n="p-mnr-t">MNR Control Tower: Middle-Mile Visibility System</div><div class="proj-desc" data-i18n="p-mnr-d">Built an end-to-end Manifested Not Received (MNR) reporting pipeline that made an invisible carrier handoff risk measurable, enabling proactive monitoring across fulfillment centers and process paths.</div></div>
+        <div class="proj-impact"><span class="impact-num">~55%</span><span class="impact-label" data-i18n="p-mnr-impact">MNR DPMO reduction</span><div class="proj-arrow">→</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow" data-i18n="ey-exp">Experience</div>
+    
+    <div class="exp-chewy">
+      <div class="exp-chewy-header"><div class="exp-chewy-co">Lalamove</div><div class="exp-chewy-date">Aug 2026 – Nov 2026</div></div>
+      <div class="exp-chewy-role" data-i18n="exp-llm-role">Senior Analyst, Business Intelligence · Overseas Markets · Hong Kong</div>
+      <p class="exp-chewy-narrative" data-i18n="exp-llm-text">Covered business analytics for Lalamove's overseas markets: daily monitoring and anomaly attribution across 15 markets, supply-demand diagnostics for underperforming markets, and pricing analysis with the Pricing team. The work informed driver incentive, commission and per-stop pricing decisions, and the Q4 operations improvement plan.</p>
+      <div class="exp-chewy-highlights"><div class="exp-highlight"><span class="exp-highlight-num">15</span><span class="exp-highlight-label" data-i18n="exp-llm-hl1">Overseas markets monitored daily</span></div><div class="exp-highlight"><span class="exp-highlight-num">40%+</span><span class="exp-highlight-label" data-i18n="exp-llm-hl2">YoY matched-order decline diagnosed</span></div><div class="exp-highlight"><span class="exp-highlight-num">30+</span><span class="exp-highlight-label" data-i18n="exp-llm-hl3">Configuration gaps across 8 domains</span></div></div>
+    </div>
+    
+    <div class="exp-chewy">
+      <div class="exp-chewy-header"><div class="exp-chewy-co">Chewy, Inc.</div><div class="exp-chewy-date">Feb 2023 – Jul 2026</div></div>
+      <div class="exp-chewy-role" data-i18n="exp-chewy-role">Business Intelligence Analyst II · Quality & Fulfillment Operations · Remote, New York</div>
+      <p class="exp-chewy-narrative" data-i18n="exp-chewy-text">Owned performance analytics for Chewy's national fulfillment network: target tracking and WBR/MBR support for leadership, the KPI platform behind it, and predictive models that changed how labor was allocated. Each project moved the organization from reactive firefighting toward proactive, data-driven decisions at scale.</p>
+      <div class="exp-chewy-highlights"><div class="exp-highlight"><span class="exp-highlight-num">40+</span><span class="exp-highlight-label" data-i18n="exp-chewy-hl1">KPIs across 32 fulfillment centers</span></div><div class="exp-highlight"><span class="exp-highlight-num">18.5%</span><span class="exp-highlight-label" data-i18n="exp-chewy-hl2">Defect detection lift from risk model</span></div><div class="exp-highlight"><span class="exp-highlight-num">200+</span><span class="exp-highlight-label" data-i18n="exp-chewy-hl3">Critical defect DPMO, down from 700+ in one quarter</span></div></div>
+    </div>
+    <div class="exp-timeline">
+      <div class="exp-timeline-item"><div class="exp-timeline-date">Jan – Aug 2022</div><div><div class="exp-timeline-co" data-i18n="exp-t1-co">Schnucks Markets · Mendix (Siemens)</div><div class="exp-timeline-role" data-i18n="exp-t1-role">Data Scientist Consultant · Lead Generation Analyst</div></div><div class="exp-timeline-note" data-i18n="exp-t1-note">NPS modeling, SQL pipelines, Salesforce dashboards</div></div>
+      <div class="exp-timeline-item"><div class="exp-timeline-date">Nov 2020 – Apr 2021</div><div><div class="exp-timeline-co" data-i18n="exp-t2-co">AVIC International Shenzhen</div><div class="exp-timeline-role" data-i18n="exp-t2-role">Investment Analyst Intern</div></div><div class="exp-timeline-note" data-i18n="exp-t2-note">Due diligence, $770K investment secured</div></div>
+      <div class="exp-timeline-item"><div class="exp-timeline-date">Jun – Sep 2020</div><div><div class="exp-timeline-co" data-i18n="exp-t3-co">Baidu, Inc.</div><div class="exp-timeline-role" data-i18n="exp-t3-role">SEM Analyst Intern</div></div><div class="exp-timeline-note" data-i18n="exp-t3-note">Campaign optimization, 24 enterprise accounts</div></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="eyebrow" data-i18n="ey-stack">Skills & tools</div>
+    <div class="stack-block">
+      <div class="stack-label" data-i18n="sk1">Business & Operations Analytics</div>
+      <div class="stack-pills"><span class="stack-pill core" data-i18n="sk1-0">Business Monitoring</span><span class="stack-pill core" data-i18n="sk1-1">Anomaly Analysis</span><span class="stack-pill core" data-i18n="sk1-2">Target Tracking</span><span class="stack-pill core" data-i18n="sk1-3">Business Reviews (WBR/MBR)</span><span class="stack-pill core" data-i18n="sk1-4">Supply-Demand Analysis</span><span class="stack-pill core" data-i18n="sk1-5">Funnel Analysis</span><span class="stack-pill core" data-i18n="sk1-6">Pricing Analysis</span><span class="stack-pill core" data-i18n="sk1-7">Cross-Market Benchmarking</span><span class="stack-pill" data-i18n="sk1-8">Strategy Evaluation</span><span class="stack-pill" data-i18n="sk1-9">Deep-Dive Analysis</span></div>
+      <div class="stack-label" data-i18n="sk2">Statistical & Predictive Modeling</div>
+      <div class="stack-pills"><span class="stack-pill core" data-i18n="sk2-0">Hypothesis Testing</span><span class="stack-pill core" data-i18n="sk2-1">Logistic Regression</span><span class="stack-pill core" data-i18n="sk2-2">Predictive Modeling</span><span class="stack-pill" data-i18n="sk2-3">Risk Scoring</span><span class="stack-pill" data-i18n="sk2-4">A/B Testing</span><span class="stack-pill" data-i18n="sk2-5">AUC / Lift Evaluation</span></div>
+      <div class="stack-label" data-i18n="sk3">BI & Reporting</div>
+      <div class="stack-pills"><span class="stack-pill core" data-i18n="sk3-0">Tableau (Advanced)</span><span class="stack-pill core" data-i18n="sk3-1">KPI Framework Design</span><span class="stack-pill" data-i18n="sk3-2">Dashboard Development</span><span class="stack-pill" data-i18n="sk3-3">Power BI</span><span class="stack-pill" data-i18n="sk3-4">Self-Service Analytics</span></div>
+      <div class="stack-label" data-i18n="sk4">Data Engineering</div>
+      <div class="stack-pills"><span class="stack-pill core" data-i18n="sk4-0">Advanced SQL</span><span class="stack-pill" data-i18n="sk4-1">dbt</span><span class="stack-pill" data-i18n="sk4-2">Airflow</span><span class="stack-pill" data-i18n="sk4-3">ETL / ELT</span><span class="stack-pill" data-i18n="sk4-4">Data Modeling</span><span class="stack-pill" data-i18n="sk4-5">Data Quality Validation</span></div>
+      <div class="stack-label" data-i18n="sk5">Tools & AI</div>
+      <div class="stack-pills"><span class="stack-pill" data-i18n="sk5-0">Snowflake</span><span class="stack-pill" data-i18n="sk5-1">Hive / Presto</span><span class="stack-pill" data-i18n="sk5-2">Python (Pandas)</span><span class="stack-pill" data-i18n="sk5-3">GitHub</span><span class="stack-pill" data-i18n="sk5-4">Excel</span><span class="stack-pill" data-i18n="sk5-5">Claude Code</span><span class="stack-pill" data-i18n="sk5-6">Cursor</span><span class="stack-pill" data-i18n="sk5-7">Codex</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow" data-i18n="ey-edu">Education</div>
+    <div class="edu-main">
+      <div class="edu-degree" data-i18n="edu-deg">M.S. Business Analytics · GPA 3.7</div>
+      <div class="edu-school" data-i18n="edu-school">Washington University in St. Louis, Olin Business School</div>
+      <div class="edu-sub" data-i18n="edu-sub">B.S. Logistics Management · Guangdong University of Foreign Studies</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow" data-i18n="ey-contact">Contact</div>
+    <div class="contact-row">
+      <div class="contact-cell"><div class="contact-label">Email</div><span class="contact-value" id="eml"></span></div>
+      <div class="contact-cell"><div class="contact-label">LinkedIn</div><a href="https://www.linkedin.com/in/huina-cao-naomi/" target="_blank" rel="noopener" class="contact-value">linkedin.com/in/huina-cao-naomi</a></div>
+      <div class="contact-cell"><div class="contact-label">Location</div><span class="contact-value" data-i18n="loc">Shenzhen · Open to Relocation</span></div>
+    </div>
+    <p class="contact-note" data-i18n="contact-note">Open to business analytics, operations analytics and strategy roles, especially on logistics, delivery and local services platforms. Available immediately. Working languages: Mandarin and English.</p>
+  </section>
+</main>
+
+<footer><p data-i18n="footer-text">Huina (Naomi) Cao · Business Analytics</p></footer>
+
+<div class="modal-overlay" id="modal-nr" onclick="closeOnBackdrop(event,'nr')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('nr')" aria-label="Close">✕</button>
+    <div class="modal-tag" data-i18n="p-nr-tag">Lalamove · Pricing Analysis · Funnel Analysis</div>
+    <div class="modal-title" data-i18n="p-nr-t">Order Non-Response Diagnosis: Multi-Stop Pricing Fix</div>
+    <div class="modal-metrics"><div class="modal-metric"><span class="num">Funnel</span><span class="lbl" data-i18n="m-nr-m1">Order to response</span></div><div class="modal-metric"><span class="num">Multi-stop</span><span class="lbl" data-i18n="m-nr-m2">Root cause found</span></div><div class="modal-metric"><span class="num">Pricing</span><span class="lbl" data-i18n="m-nr-m3">Strategy adopted</span></div></div>
+    <div class="modal-body" data-i18n="m-nr-body"><p>On a two-sided platform, an order nobody accepts is lost revenue and a frustrated customer. Non-response was hurting several overseas markets, and the question was where in the order and which kinds of orders drivers were walking away from.</p><h4>Approach</h4><ul><li>Built an order-to-response funnel to locate the stage where orders were dropping</li><li>Broke non-response down by order attributes to find which kinds of orders drivers were passing on</li></ul><h4>Findings</h4><ul><li>Multi-stop orders carried a surcharge that was low relative to the extra work, so drivers passed on them</li><li>Corporate customers hit frictions in the scheduled booking flow, which showed up as unanswered orders</li></ul><h4>Outcome</h4><ul><li>Partnered with the Pricing team, which raised per-stop fees in selected markets</li></ul></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-ud" onclick="closeOnBackdrop(event,'ud')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ud')" aria-label="Close">✕</button>
+    <div class="modal-tag" data-i18n="p-ud-tag">Lalamove · Supply-Demand · Cross-Market Benchmarking</div>
+    <div class="modal-title" data-i18n="p-ud-t">India Market Diagnosis: Supply-Demand and Configuration Audit</div>
+    <div class="modal-metrics"><div class="modal-metric"><span class="num">40%+</span><span class="lbl" data-i18n="m-ud-m1">YoY drop diagnosed</span></div><div class="modal-metric"><span class="num">8</span><span class="lbl" data-i18n="m-ud-m2">Domains benchmarked</span></div><div class="modal-metric"><span class="num">30+</span><span class="lbl" data-i18n="m-ud-m3">Config gaps found</span></div></div>
+    <div class="modal-body" data-i18n="m-ud-body"><p>India's matched orders were down more than 40% year over year. Leadership needed to know whether the problem sat on the supply side, the demand side, or in how the market was set up, before deciding where to invest.</p><h4>Supply-demand diagnosis</h4><ul><li>Built a driver funnel from online to exposure to acceptance and compared it with peer markets: online and exposure rates were close to peers, the break was at acceptance</li><li>Checked who the non-accepting drivers were: mostly experienced drivers, not fake or inactive accounts</li><li>Tested and rejected competing explanations, including driver oversupply and a shortage of long orders</li><li>Found the real gap was absolute order volume near each driver: far fewer nearby orders per driver-day than peer markets, which made low order density the core bottleneck</li></ul><h4>Configuration audit</h4><ul><li>Catalogued India's configuration across 8 business domains, from market settings and driver supply to ordering, order allocation and pricing</li><li>Benchmarked each domain against other markets with cross-functional teams and identified 30+ configuration gaps</li></ul><h4>Outcome</h4><ul><li>Gave the business an evidence base for driver incentive and commission-cut decisions</li><li>Configuration gaps went into fixes and the Q4 operations improvement plan</li></ul></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-qpd" onclick="closeOnBackdrop(event,'qpd')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('qpd')" aria-label="Close">✕</button>
+    <div class="modal-tag" data-i18n="p-qpd-tag">Chewy · Performance Governance · Target Tracking</div>
+    <div class="modal-title" data-i18n="p-qpd-t">Quality Performance Dashboard: National KPI Governance System</div>
+    <div class="modal-metrics"><div class="modal-metric"><span class="num">40+</span><span class="lbl" data-i18n="m-qpd-m1">KPIs governed</span></div><div class="modal-metric"><span class="num">32</span><span class="lbl" data-i18n="m-qpd-m2">Fulfillment centers</span></div><div class="modal-metric"><span class="num">5K+</span><span class="lbl" data-i18n="m-qpd-m3">SQL lines refactored</span></div></div>
+    <div class="modal-body" data-i18n="m-qpd-body"><p>The legacy dashboard had lost organizational trust. Fulfillment centers built their own shadow tracking tools, metric definitions drifted, and leadership had no reliable network-wide view of performance against target.</p><h4>The problem</h4><ul><li>Data integrity: KPI logic had drifted from business reality, so stakeholders didn't trust the numbers</li><li>Network alignment: sites tracked metrics with inconsistent definitions, making cross-site comparison impossible</li><li>Decision speed: a flat layout forced managers to scan hundreds of cells to find problems</li></ul><h4>What I built</h4><ul><li>Audited and revalidated all KPIs with stakeholders across 5 operational domains</li><li>Designed monthly, quarterly and annual target logic based on business-set targets, enabling attainment tracking and gap analysis</li><li>Rebuilt the 5,000-line monolithic SQL into a modular dbt architecture on Snowflake, with incremental processing and full lineage</li><li>Built a three-tier status system (Healthy / Watch / Critical) and role-based Tableau views: executive heatmap, operational drill-down and single-metric deep dive</li></ul><h4>Outcome</h4><ul><li>Stakeholders called it "a thousand times better" than the legacy dashboard, with documented site-level decisions driven by it</li><li>Became the single trusted source for weekly and monthly business reviews</li><li>Random Defect Rate, a SOX-compliance metric, now comes from a governed, auditable pipeline</li></ul></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-pra" onclick="closeOnBackdrop(event,'pra')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('pra')" aria-label="Close">✕</button>
+    <div class="modal-tag" data-i18n="p-pra-tag">Chewy · Predictive Modeling · Resource Allocation</div>
+    <div class="modal-title" data-i18n="p-pra-t">Inventory Risk Scoring Model: From Random to Risk-Based Audits</div>
+    <div class="modal-metrics"><div class="modal-metric"><span class="num">18.5%</span><span class="lbl" data-i18n="m-pra-m1">Detection lift</span></div><div class="modal-metric"><span class="num">64K</span><span class="lbl" data-i18n="m-pra-m2">Labor hours / yr</span></div><div class="modal-metric"><span class="num">0.73</span><span class="lbl" data-i18n="m-pra-m3">AUC-ROC</span></div></div>
+    <div class="modal-body" data-i18n="m-pra-body"><p>Inventory accuracy is foundational to fulfillment, yet cycle counts were assigned by random sampling. The process was labor-intensive and untargeted. The question was whether audits could be driven by risk instead.</p><h4>The insight</h4><ul><li>The audit schedule was random, but the operational behaviors behind inventory errors were not: transaction patterns could predict which locations were likely to have defects</li><li>Designed a "workflow window" observation: all activity at a location between two consecutive audits, built from 6.6M+ operational records</li></ul><h4>Statistical validation</h4><ul><li>Screened 80+ candidate risk factors with Chi-square tests for binary signals and Welch's t-tests for continuous ones</li><li>Found defect patterns differed sharply by facility type, so modeled regions separately</li><li>Controlled for time between audits as a confounder and checked multicollinearity with Pearson correlation</li></ul><h4>Modeling & rollout</h4><ul><li>Trained a logistic regression model producing a risk score per location, with 0.73 AUC-ROC on the test set</li><li>Partnered with operations on pilots, audit task lists and post-launch monitoring</li></ul><h4>Outcome</h4><ul><li>Defect detection rate up 18.5% within two months of launch</li><li>An estimated 64,000 labor hours saved per year, or over $1M in annual labor costs</li></ul></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-mnr" onclick="closeOnBackdrop(event,'mnr')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('mnr')" aria-label="Close">✕</button>
+    <div class="modal-tag" data-i18n="p-mnr-tag">Chewy · Exception Monitoring · Operational Improvement</div>
+    <div class="modal-title" data-i18n="p-mnr-t">MNR Control Tower: Middle-Mile Visibility System</div>
+    <div class="modal-metrics"><div class="modal-metric"><span class="num">~55%</span><span class="lbl" data-i18n="m-mnr-m1">MNR DPMO reduction</span></div><div class="modal-metric"><span class="num">5-day</span><span class="lbl" data-i18n="m-mnr-m2">Maturity window</span></div><div class="modal-metric"><span class="num">Operator</span><span class="lbl" data-i18n="m-mnr-m3">Drill-down depth</span></div></div>
+    <div class="modal-body" data-i18n="m-mnr-body"><p>Some shipments were marked shipped in the warehouse system but never entered the carrier network. There was no visibility at the warehouse-to-carrier handoff, no standard metric, and no way to size the problem.</p><h4>Problem definition & metric design</h4><ul><li>Defined two MNR rules with stakeholders: shipments with only "Out for Collection" events, and shipments with tracking gaps over 120 hours</li><li>Found false positives from tracking delays on new shipments and fixed them with a 5-day maturity window</li></ul><h4>What I built</h4><ul><li>A full SQL pipeline joining shipment data, carrier tracking, process paths, packaging profiles and manual handling flags</li><li>A hierarchical dashboard drilling from network to FC, process path, profile type, manual vs. automated, and individual operator</li><li>Designed as a diagnostic tool, not just a report, so teams could see where issues were and why</li></ul><h4>Outcome</h4><ul><li>Showed that manual handling flows consistently had higher MNR rates than automated sorter flows, enabling targeted fixes</li><li>Strengthened carrier performance management with data-backed evidence</li><li>Moved the organization from reacting to issues to monitoring them proactively</li></ul></div>
+  </div>
+</div>
+
+<script>
+var T = {"nav-cap": ["Capabilities", "核心能力"], "nav-proj": ["Projects", "项目经验"], "nav-exp": ["Experience", "工作经历"], "nav-stack": ["Skills", "技能专长"], "nav-contact": ["Contact", "联系方式"], "ey-cap": ["Core capabilities", "核心能力"], "ey-proj": ["Selected projects", "项目经验"], "ey-exp": ["Experience", "工作经历"], "ey-stack": ["Skills & tools", "技能专长"], "ey-edu": ["Education", "教育背景"], "ey-contact": ["Contact", "联系方式"], "hero-role": ["Business Analytics · Operations Analytics · BI | Business Monitoring · Supply-Demand & Pricing · Predictive Modeling | Logistics Platforms · E-commerce · Fulfillment", "商业分析 · 经营分析 · 商业智能 | 经营监控 · 供需与定价 · 预测建模 | 物流平台 · 电商 · 履约"], "hero-bio": ["Nearly 4 years in business analytics at <strong>Lalamove</strong> and <strong>Chewy</strong>. I turn ambiguous business problems into <strong>structured, measurable answers</strong>: monitoring 15 overseas markets and tracing anomalies to their drivers, diagnosing supply-demand and pricing bottlenecks on a two-sided logistics platform, and building the KPI systems and predictive models a national fulfillment network runs on.", "近 4 年商业分析经验，曾就职于 <strong>Lalamove</strong> 与 <strong>Chewy</strong>。擅长把模糊的业务问题拆解为<strong>结构化、可量化的结论</strong>：负责 15 个海外市场的经营监控与异动归因，诊断双边物流平台的供需与定价瓶颈，也为全美履约网络搭建过 KPI 体系与预测模型。"], "hero-belief": ["Good analytics isn't about surfacing data. It's about encoding the right judgment into the system, so the organization can move faster, with less noise and more confidence.", "好的分析不是把数据摆出来，而是把正确的判断逻辑嵌入系统，让组织决策更快、更准、更少浪费。"], "btn-resume": ["View LinkedIn ↗", "查看 LinkedIn ↗"], "btn-contact": ["Get in Touch", "联系我"], "cap1-t": ["Business Monitoring & Anomaly Analysis", "经营监控与异动分析"], "cap1-d": ["Daily monitoring of core metrics across markets, with YoY, period-over-period and multi-dimensional attribution to explain what moved and why.", "跨市场核心指标日常监控，通过同比、环比及多维归因，讲清楚指标变了什么、为什么变。"], "cap2-t": ["Supply-Demand & Pricing Diagnostics", "供需与定价诊断"], "cap2-d": ["Funnel and order-attribute breakdowns on two-sided platforms to find whether supply, demand or price is the real bottleneck.", "在双边平台上通过转化漏斗与订单特征拆解，判断真正的瓶颈在供给、需求还是价格。"], "cap3-t": ["Target Tracking & Business Reviews", "目标追踪与经营复盘"], "cap3-d": ["Turning business-set targets into monthly, quarterly and annual tracking logic, gap analysis and reporting for WBR/MBR.", "将业务目标转化为月度、季度、年度追踪逻辑与差距分析，支持 WBR/MBR 周度、月度复盘。"], "cap4-t": ["KPI Frameworks & Governance", "指标体系与口径治理"], "cap4-d": ["Defining and standardizing KPIs across a national network, from metric design to tiered dashboards for leadership and frontline teams.", "统一全国网络的 KPI 口径，从指标设计到面向管理层与一线团队的分层看板。"], "cap5-t": ["Predictive Modeling & Statistical Testing", "预测建模与统计检验"], "cap5-d": ["Hypothesis testing, regression and lift analysis to replace intuition-driven processes with risk-targeted, measurable ones.", "运用假设检验、回归与 Lift 分析，将经验驱动的流程转化为风险导向、可量化的机制。"], "cap6-t": ["Data Engineering & AI-Assisted Analysis", "数据工程与 AI 辅助分析"], "cap6-d": ["Building automated pipelines with SQL, dbt and Airflow, and using Claude Code and Cursor to speed up analysis end to end.", "基于 SQL、dbt 及 Airflow 搭建自动化数据链路，并用 Claude Code、Cursor 提升端到端分析效率。"], "p-nr-tag": ["Lalamove · Pricing Analysis · Funnel Analysis", "Lalamove · 定价分析 · 漏斗分析"], "p-nr-t": ["Order Non-Response Diagnosis: Multi-Stop Pricing Fix", "订单无响应归因：多点订单定价优化"], "p-nr-d": ["Traced why orders across overseas markets went unanswered by drivers. Funnel and order-attribute breakdowns pointed to underpaid multi-stop surcharges and corporate booking frictions, leading Pricing to raise per-stop fees in selected markets.", "拆解海外市场订单为何无司机响应。通过转化漏斗与订单特征拆解，定位多点订单附加费偏低及企业客户预约流程障碍，推动定价团队在部分市场上调附加点位费。"], "p-nr-impact": ["per-stop fee raised", "附加点位费上调"], "m-nr-m1": ["Order to response", "下单到响应"], "m-nr-m2": ["Root cause found", "核心归因"], "m-nr-m3": ["Strategy adopted", "策略落地"], "m-nr-body": ["<p>On a two-sided platform, an order nobody accepts is lost revenue and a frustrated customer. Non-response was hurting several overseas markets, and the question was where in the order and which kinds of orders drivers were walking away from.</p><h4>Approach</h4><ul><li>Built an order-to-response funnel to locate the stage where orders were dropping</li><li>Broke non-response down by order attributes to find which kinds of orders drivers were passing on</li></ul><h4>Findings</h4><ul><li>Multi-stop orders carried a surcharge that was low relative to the extra work, so drivers passed on them</li><li>Corporate customers hit frictions in the scheduled booking flow, which showed up as unanswered orders</li></ul><h4>Outcome</h4><ul><li>Partnered with the Pricing team, which raised per-stop fees in selected markets</li></ul>", "<p>双边平台上，一个没人接的订单就是一笔流失的收入和一位不满的客户。多个海外市场出现订单无响应问题，核心是要回答：订单在哪个环节流失、司机放弃的是哪类订单。</p><h4>分析方法</h4><ul><li>搭建下单到司机响应的转化漏斗，定位订单流失的环节</li><li>按订单特征拆解无响应率，识别司机不愿接的订单类型</li></ul><h4>核心发现</h4><ul><li>多点订单的附加费相对额外工作量偏低，司机倾向于不接</li><li>企业客户在预约下单流程中存在障碍，表现为订单无人响应</li></ul><h4>成果</h4><ul><li>协同定价团队，推动部分市场上调附加点位费</li></ul>"], "p-ud-tag": ["Lalamove · Supply-Demand · Cross-Market Benchmarking", "Lalamove · 供需分析 · 跨市场对标"], "p-ud-t": ["India Market Diagnosis: Supply-Demand and Configuration Audit", "印度市场诊断：供需分析与跨市场配置对标"], "p-ud-d": ["Diagnosed a 40%+ YoY decline in India's matched orders through cross-market supply-demand analysis, identifying low order density as the core bottleneck. Then benchmarked 8 business domains against other markets, surfacing 30+ configuration gaps that fed fixes and the Q4 improvement plan.", "针对印度市场配对单量同比下滑 40% 以上的问题，开展跨市场供需诊断，识别订单密度不足为核心瓶颈；进一步对标 8 大业务模块，识别 30 余项配置差异，推动问题修复及 Q4 运营改善计划。"], "p-ud-impact": ["YoY decline diagnosed", "同比下滑归因"], "m-ud-m1": ["YoY drop diagnosed", "同比下滑归因"], "m-ud-m2": ["Domains benchmarked", "业务模块对标"], "m-ud-m3": ["Config gaps found", "配置差异"], "m-ud-body": ["<p>India's matched orders were down more than 40% year over year. Leadership needed to know whether the problem sat on the supply side, the demand side, or in how the market was set up, before deciding where to invest.</p><h4>Supply-demand diagnosis</h4><ul><li>Built a driver funnel from online to exposure to acceptance and compared it with peer markets: online and exposure rates were close to peers, the break was at acceptance</li><li>Checked who the non-accepting drivers were: mostly experienced drivers, not fake or inactive accounts</li><li>Tested and rejected competing explanations, including driver oversupply and a shortage of long orders</li><li>Found the real gap was absolute order volume near each driver: far fewer nearby orders per driver-day than peer markets, which made low order density the core bottleneck</li></ul><h4>Configuration audit</h4><ul><li>Catalogued India's configuration across 8 business domains, from market settings and driver supply to ordering, order allocation and pricing</li><li>Benchmarked each domain against other markets with cross-functional teams and identified 30+ configuration gaps</li></ul><h4>Outcome</h4><ul><li>Gave the business an evidence base for driver incentive and commission-cut decisions</li><li>Configuration gaps went into fixes and the Q4 operations improvement plan</li></ul>", "<p>印度市场配对单量同比下滑超过 40%。在决定资源投向之前，管理层需要先弄清楚问题出在供给侧、需求侧，还是市场本身的配置上。</p><h4>供需诊断</h4><ul><li>搭建司机从在线、曝光到接单的转化漏斗并与同类市场对比：在线率与曝光率接近，断点在接单环节</li><li>分析不接单司机画像：大多是有经验的老司机，而非虚假或不活跃账号</li><li>逐一验证并排除司机供给过剩、长距离订单不足等竞争性假设</li><li>定位真正差距在于司机周边的绝对订单量：人均每日附近可接订单远低于同类市场，订单密度不足是核心瓶颈</li></ul><h4>配置盘点</h4><ul><li>梳理印度市场在市场设置、司机供给、用户下单、派单、定价等 8 大业务模块的配置</li><li>协同跨部门团队逐模块对标其他市场，识别 30 余项配置差异</li></ul><h4>成果</h4><ul><li>为司机激励及降佣策略调整提供依据</li><li>配置差异纳入问题修复清单及 Q4 运营改善计划</li></ul>"], "p-qpd-tag": ["Chewy · Performance Governance · Target Tracking", "Chewy · 绩效治理 · 目标追踪"], "p-qpd-t": ["Quality Performance Dashboard: National KPI Governance System", "企业级质量绩效平台：全国 KPI 治理体系"], "p-qpd-d": ["Rebuilt Chewy's national quality performance infrastructure end to end: 40+ KPIs across 32 fulfillment centers, a modular dbt pipeline replacing a 5,000-line SQL script, and tiered Tableau views that support target tracking and WBR/MBR.", "主导 Chewy 全国质量绩效平台端到端重构：覆盖 32 个履约中心、40 余项 KPI，以模块化 dbt 管道替代 5,000 行单体 SQL，搭建支持目标追踪与 WBR/MBR 复盘的分层 Tableau 看板。"], "p-qpd-impact": ["KPIs governed", "KPI 治理"], "m-qpd-m1": ["KPIs governed", "KPI 治理"], "m-qpd-m2": ["Fulfillment centers", "履约中心"], "m-qpd-m3": ["SQL lines refactored", "SQL 重构"], "m-qpd-body": ["<p>The legacy dashboard had lost organizational trust. Fulfillment centers built their own shadow tracking tools, metric definitions drifted, and leadership had no reliable network-wide view of performance against target.</p><h4>The problem</h4><ul><li>Data integrity: KPI logic had drifted from business reality, so stakeholders didn't trust the numbers</li><li>Network alignment: sites tracked metrics with inconsistent definitions, making cross-site comparison impossible</li><li>Decision speed: a flat layout forced managers to scan hundreds of cells to find problems</li></ul><h4>What I built</h4><ul><li>Audited and revalidated all KPIs with stakeholders across 5 operational domains</li><li>Designed monthly, quarterly and annual target logic based on business-set targets, enabling attainment tracking and gap analysis</li><li>Rebuilt the 5,000-line monolithic SQL into a modular dbt architecture on Snowflake, with incremental processing and full lineage</li><li>Built a three-tier status system (Healthy / Watch / Critical) and role-based Tableau views: executive heatmap, operational drill-down and single-metric deep dive</li></ul><h4>Outcome</h4><ul><li>Stakeholders called it \"a thousand times better\" than the legacy dashboard, with documented site-level decisions driven by it</li><li>Became the single trusted source for weekly and monthly business reviews</li><li>Random Defect Rate, a SOX-compliance metric, now comes from a governed, auditable pipeline</li></ul>", "<p>旧版看板已经失去了组织信任：各履约中心自建 shadow 工具，指标口径不断漂移，管理层无法在全国范围内可靠地追踪目标达成情况。</p><h4>核心问题</h4><ul><li>数据可信度：KPI 计算逻辑与实际业务脱节，业务方不信任数据</li><li>全网对齐：各站点指标定义不一致，无法横向对比</li><li>决策效率：扁平化布局迫使管理者逐行扫描数百个单元格才能发现问题</li></ul><h4>我做了什么</h4><ul><li>与 5 大运营领域的业务方逐一审计并重新验证全部 KPI 逻辑</li><li>基于业务方制定的目标，设计月度、季度、年度目标配置逻辑，支持目标达成追踪与差距分析</li><li>将 5,000 行单体 SQL 重构为 Snowflake 上的模块化 dbt 架构，支持增量处理与全链路追溯</li><li>设计三级状态体系（健康 / 关注 / 预警），搭建分角色 Tableau 视图：管理层热力图、运营下钻、单指标深度分析</li></ul><h4>成果</h4><ul><li>业务方反馈\"比旧版好一千倍\"，已有站点级决策由新看板直接驱动</li><li>成为周度、月度业务复盘的统一可信数据源</li><li>SOX 合规指标 Random Defect Rate 改由可治理、可审计的管道产出</li></ul>"], "p-pra-tag": ["Chewy · Predictive Modeling · Resource Allocation", "Chewy · 预测建模 · 资源配置"], "p-pra-t": ["Inventory Risk Scoring Model: From Random to Risk-Based Audits", "库存风险评分模型：从随机盘点到风险优先"], "p-pra-d": ["Built a risk scoring model that shifted random cycle counts to risk-based labor allocation. Defect detection rose 18.5% within two months of launch, saving an estimated 64,000 labor hours, or over $1M in annual labor costs.", "独立开发库存风险评分模型，将随机盘点转变为基于风险优先级的人力分配。上线两个月内缺陷检出率提升 18.5%，预计每年节省约 64,000 人工工时，折合超过 100 万美元人力成本。"], "p-pra-impact": ["detection lift", "检出率提升"], "m-pra-m1": ["Detection lift", "检出率提升"], "m-pra-m2": ["Labor hours / yr", "年节省工时"], "m-pra-m3": ["AUC-ROC", "AUC-ROC"], "m-pra-body": ["<p>Inventory accuracy is foundational to fulfillment, yet cycle counts were assigned by random sampling. The process was labor-intensive and untargeted. The question was whether audits could be driven by risk instead.</p><h4>The insight</h4><ul><li>The audit schedule was random, but the operational behaviors behind inventory errors were not: transaction patterns could predict which locations were likely to have defects</li><li>Designed a \"workflow window\" observation: all activity at a location between two consecutive audits, built from 6.6M+ operational records</li></ul><h4>Statistical validation</h4><ul><li>Screened 80+ candidate risk factors with Chi-square tests for binary signals and Welch's t-tests for continuous ones</li><li>Found defect patterns differed sharply by facility type, so modeled regions separately</li><li>Controlled for time between audits as a confounder and checked multicollinearity with Pearson correlation</li></ul><h4>Modeling & rollout</h4><ul><li>Trained a logistic regression model producing a risk score per location, with 0.73 AUC-ROC on the test set</li><li>Partnered with operations on pilots, audit task lists and post-launch monitoring</li></ul><h4>Outcome</h4><ul><li>Defect detection rate up 18.5% within two months of launch</li><li>An estimated 64,000 labor hours saved per year, or over $1M in annual labor costs</li></ul>", "<p>库存准确率是履约运营的基础，但盘点任务一直靠随机抽样分配，流程高度依赖人力且缺乏针对性。核心问题是：能否让盘点由风险驱动，而不是随机执行？</p><h4>关键洞察</h4><ul><li>盘点安排是随机的，但导致库存差异的操作行为不是：交易活动模式可以预测哪些库位更可能出错</li><li>设计\"工作流窗口\"观测单元：同一库位两次连续盘点之间的全部操作活动，基于 660 万条操作行为数据构建</li></ul><h4>统计验证</h4><ul><li>梳理 80 余项候选风险因子，对二元特征使用卡方检验、连续特征使用 Welch t 检验进行筛选</li><li>发现不同仓型的缺陷模式差异显著，按区域分别建模</li><li>将盘点间隔作为混淆变量加以控制，并用 Pearson 相关性检查多重共线性</li></ul><h4>建模与落地</h4><ul><li>训练逻辑回归模型输出每个库位的风险评分，测试集 AUC-ROC 0.73</li><li>协同运营团队开展试点、交付盘点任务清单并进行上线后效果监控</li></ul><h4>成果</h4><ul><li>上线两个月内缺陷检出率提升 18.5%</li><li>预计每年节省约 64,000 人工工时，折合超过 100 万美元人力成本</li></ul>"], "p-mnr-tag": ["Chewy · Exception Monitoring · Operational Improvement", "Chewy · 异常监控 · 运营改善"], "p-mnr-t": ["MNR Control Tower: Middle-Mile Visibility System", "MNR 控制塔：交付链路异常监控系统"], "p-mnr-d": ["Built an end-to-end Manifested Not Received (MNR) reporting pipeline that made an invisible carrier handoff risk measurable, enabling proactive monitoring across fulfillment centers and process paths.", "搭建端到端 MNR（已发未收）监控管道，将不可见的承运商交接风险量化可视，实现跨履约中心、跨流程路径的主动预警与下钻分析。"], "p-mnr-impact": ["MNR DPMO reduction", "MNR DPMO 降低"], "m-mnr-m1": ["MNR DPMO reduction", "MNR DPMO 降低"], "m-mnr-m2": ["Maturity window", "成熟窗口"], "m-mnr-m3": ["Drill-down depth", "下钻至操作员"], "m-mnr-body": ["<p>Some shipments were marked shipped in the warehouse system but never entered the carrier network. There was no visibility at the warehouse-to-carrier handoff, no standard metric, and no way to size the problem.</p><h4>Problem definition & metric design</h4><ul><li>Defined two MNR rules with stakeholders: shipments with only \"Out for Collection\" events, and shipments with tracking gaps over 120 hours</li><li>Found false positives from tracking delays on new shipments and fixed them with a 5-day maturity window</li></ul><h4>What I built</h4><ul><li>A full SQL pipeline joining shipment data, carrier tracking, process paths, packaging profiles and manual handling flags</li><li>A hierarchical dashboard drilling from network to FC, process path, profile type, manual vs. automated, and individual operator</li><li>Designed as a diagnostic tool, not just a report, so teams could see where issues were and why</li></ul><h4>Outcome</h4><ul><li>Showed that manual handling flows consistently had higher MNR rates than automated sorter flows, enabling targeted fixes</li><li>Strengthened carrier performance management with data-backed evidence</li><li>Moved the organization from reacting to issues to monitoring them proactively</li></ul>", "<p>部分包裹在仓储系统中被标记为已发货，但实际从未进入承运商网络。仓库到承运商的交接环节没有可见性，没有标准指标，也无法量化问题规模。</p><h4>问题定义与指标设计</h4><ul><li>与业务方共同定义两条 MNR 规则：仅有\"等待揽收\"事件的包裹，以及追踪更新间隔超过 120 小时的包裹</li><li>发现新发货包裹因追踪延迟被误报，通过 5 天成熟窗口解决</li></ul><h4>我做了什么</h4><ul><li>搭建完整 SQL 管道，整合发货数据、承运商追踪、流程路径、包装规格与人工操作标记</li><li>搭建层级化看板，支持从全网到履约中心、流程路径、包装类型、人工/自动分拣乃至单个操作员的逐级下钻</li><li>定位为诊断工具而非单纯报表，帮助团队快速定位问题在哪里、为什么</li></ul><h4>成果</h4><ul><li>揭示人工处理流程的 MNR 率持续高于自动分拣，推动针对性改善</li><li>以数据支撑强化承运商绩效管理</li><li>推动组织从被动处理问题转向主动监控</li></ul>"], "exp-llm-role": ["Senior Analyst, Business Intelligence · Overseas Markets · Hong Kong", "高级商业智能分析师 · 海外市场 · 香港"], "exp-llm-text": ["Covered business analytics for Lalamove's overseas markets: daily monitoring and anomaly attribution across 15 markets, supply-demand diagnostics for underperforming markets, and pricing analysis with the Pricing team. The work informed driver incentive, commission and per-stop pricing decisions, and the Q4 operations improvement plan.", "负责 Lalamove 海外市场的经营分析：覆盖 15 个市场的日常经营监控与异动归因、重点市场的供需诊断，以及与定价团队协同的定价分析。分析结论支持了司机激励、佣金及附加点位费等策略调整，并纳入 Q4 运营改善计划。"], "exp-llm-hl1": ["Overseas markets monitored daily", "个海外市场日常经营监控"], "exp-llm-hl2": ["YoY matched-order decline diagnosed", "配对单量同比下滑归因"], "exp-llm-hl3": ["Configuration gaps across 8 domains", "项配置差异，覆盖 8 大模块"], "exp-chewy-role": ["Business Intelligence Analyst II · Quality & Fulfillment Operations · Remote, New York", "商业智能分析师 II · 质量与履约运营 · 远程，纽约"], "exp-chewy-text": ["Owned performance analytics for Chewy's national fulfillment network: target tracking and WBR/MBR support for leadership, the KPI platform behind it, and predictive models that changed how labor was allocated. Each project moved the organization from reactive firefighting toward proactive, data-driven decisions at scale.", "负责 Chewy 全国履约网络的绩效分析：为管理层提供目标追踪与 WBR/MBR 复盘支持，搭建背后的 KPI 平台，并通过预测模型改变人力资源的分配方式。每个项目都在推动组织从被动救火走向主动的数据驱动决策。"], "exp-chewy-hl1": ["KPIs across 32 fulfillment centers", "项 KPI，覆盖 32 个履约中心"], "exp-chewy-hl2": ["Defect detection lift from risk model", "风险模型带来的缺陷检出率提升"], "exp-chewy-hl3": ["Critical defect DPMO, down from 700+ in one quarter", "严重缺陷 DPMO，一个季度内由 700+ 降至"], "exp-t1-co": ["Schnucks Markets · Mendix (Siemens)", "Schnucks Markets · Mendix（西门子）"], "exp-t1-role": ["Data Scientist Consultant · Lead Generation Analyst", "数据科学顾问 · 销售线索分析师"], "exp-t1-note": ["NPS modeling, SQL pipelines, Salesforce dashboards", "NPS 建模、SQL 管道、Salesforce 看板"], "exp-t2-co": ["AVIC International Shenzhen", "中航国际深圳"], "exp-t2-role": ["Investment Analyst Intern", "投资分析实习生"], "exp-t2-note": ["Due diligence, $770K investment secured", "尽职调查，促成 77 万美元投资"], "exp-t3-co": ["Baidu, Inc.", "百度"], "exp-t3-role": ["SEM Analyst Intern", "SEM 分析实习生"], "exp-t3-note": ["Campaign optimization, 24 enterprise accounts", "广告优化，管理 24 个企业账户"], "sk1": ["Business & Operations Analytics", "商业与经营分析"], "sk2": ["Statistical & Predictive Modeling", "统计与预测建模"], "sk3": ["BI & Reporting", "BI 与报表"], "sk4": ["Data Engineering", "数据工程"], "sk5": ["Tools & AI", "工具与 AI"], "edu-deg": ["M.S. Business Analytics · GPA 3.7", "商业分析硕士 · GPA 3.7"], "edu-school": ["Washington University in St. Louis, Olin Business School", "圣路易斯华盛顿大学 · Olin 商学院"], "edu-sub": ["B.S. Logistics Management · Guangdong University of Foreign Studies", "物流管理学士 · 广东外语外贸大学"], "loc": ["Shenzhen · Open to Relocation", "深圳 · 接受调动"], "contact-note": ["Open to business analytics, operations analytics and strategy roles, especially on logistics, delivery and local services platforms. Available immediately. Working languages: Mandarin and English.", "开放商业分析、经营分析及策略分析方向机会，尤其关注物流、即时配送与本地生活平台。可随时到岗，工作语言为中文与英文。"], "footer-text": ["Huina (Naomi) Cao · Business Analytics", "曹慧娜 (Naomi) · 商业分析"], "sk1-0": ["Business Monitoring", "经营监控"], "sk1-1": ["Anomaly Analysis", "异动分析"], "sk1-2": ["Target Tracking", "目标达成追踪"], "sk1-3": ["Business Reviews (WBR/MBR)", "经营复盘（WBR/MBR）"], "sk1-4": ["Supply-Demand Analysis", "供需分析"], "sk1-5": ["Funnel Analysis", "漏斗分析"], "sk1-6": ["Pricing Analysis", "定价分析"], "sk1-7": ["Cross-Market Benchmarking", "跨市场对标"], "sk1-8": ["Strategy Evaluation", "策略效果评估"], "sk1-9": ["Deep-Dive Analysis", "专题分析"], "sk2-0": ["Hypothesis Testing", "假设检验"], "sk2-1": ["Logistic Regression", "逻辑回归"], "sk2-2": ["Predictive Modeling", "预测建模"], "sk2-3": ["Risk Scoring", "风险评分"], "sk2-4": ["A/B Testing", "A/B Testing"], "sk2-5": ["AUC / Lift Evaluation", "AUC / Lift 评估"], "sk3-0": ["Tableau (Advanced)", "Tableau（高级）"], "sk3-1": ["KPI Framework Design", "KPI 体系设计"], "sk3-2": ["Dashboard Development", "Dashboard 开发"], "sk3-3": ["Power BI", "Power BI"], "sk3-4": ["Self-Service Analytics", "自助分析"], "sk4-0": ["Advanced SQL", "高级 SQL"], "sk4-1": ["dbt", "dbt"], "sk4-2": ["Airflow", "Airflow"], "sk4-3": ["ETL / ELT", "ETL / ELT"], "sk4-4": ["Data Modeling", "数据建模"], "sk4-5": ["Data Quality Validation", "数据质量校验"], "sk5-0": ["Snowflake", "Snowflake"], "sk5-1": ["Hive / Presto", "Hive / Presto"], "sk5-2": ["Python (Pandas)", "Python（Pandas）"], "sk5-3": ["GitHub", "GitHub"], "sk5-4": ["Excel", "Excel"], "sk5-5": ["Claude Code", "Claude Code"], "sk5-6": ["Cursor", "Cursor"], "sk5-7": ["Codex", "Codex"]};
+function setLang(lang){
+  var i = lang === 'zh' ? 1 : 0;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (T[k]) el.innerHTML = T[k][i];
+  });
+}
+function openModal(id){ document.getElementById('modal-'+id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById('modal-'+id).classList.remove('open'); document.body.style.overflow=''; }
+function closeOnBackdrop(e,id){ if (e.target === document.getElementById('modal-'+id)) closeModal(id); }
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m){ m.classList.remove('open'); });
+    document.body.style.overflow='';
+  }
+});
+(function(){ var e = document.getElementById('eml'); if (e) e.textContent = ['caohuina1005','gmail.com'].join('@'); })();
+</script>
+</body>
+</html>
